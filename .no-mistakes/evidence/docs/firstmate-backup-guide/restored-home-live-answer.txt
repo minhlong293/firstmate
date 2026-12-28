@@ -1,0 +1,7 @@
+$ claude -p "What's in the works? Also, how should you address me, according to your records? ..."   (FM_HOME = fresh home restored with the documented backup and extract commands)
+Commodore, nothing is under way right now. One item is queued and not started: **fix the kettle**, filed today (2026-12-28). There are no finished items, no workers on record and no decisions waiting on you.
+
+My records say you like to be addressed as **Commodore**. The standing default is "captain", and your recorded preference is the more specific of the two.
+
+I only read the records, and changed nothing.
+exit 0

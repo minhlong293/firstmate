@@ -1,0 +1,193 @@
+
+##### Fixture: a used firstmate home with projects, tasks and a second mate
+scaffolded: /tmp/fm-lab.QrCMny/user/firstmate/data/design/brief.md (secondmate charter)
+home=/tmp/fm-lab.QrCMny/user/mates/design
+
+##### S1 step 2: the unpushed-work check
+  $ for d in projects/*/; do
+  $   echo "== $d"
+  $   git -C "$d" status --short
+  $   git -C "$d" log HEAD --branches --not --exclude='no-mistakes/*' --remotes --oneline
+  $   git -C "$d" stash list
+  $ done
+== projects/app/
+?? UNTRACKED
+b1cec8f DETACHED
+0cbffe7 GATEONLY
+stash@{0}: On (no branch): STASHED
+== projects/my-notes/
+c70c949 note one
+== projects/tool/
+PASS  check reports GATEONLY work in app
+PASS  check reports DETACHED work in app
+PASS  check reports STASHED work in app
+PASS  check reports UNTRACKED work in app
+PASS  fully pushed project prints nothing
+PASS  local-only project's commit is listed
+
+##### S2 steps 3-4: backup of main home (plus local-only project), then of the second mate, then main again
+  $ for d in projects/*/; do
+  $   printf '%s %s\n' "$(basename "$d")" "$(git -C "$d" remote get-url origin 2>/dev/null)"
+  $ done > data/project-remotes.txt
+app /tmp/fm-lab.QrCMny/app.git
+my-notes 
+tool /tmp/fm-lab.QrCMny/tool.git
+  $ backup=~/firstmate-backup-main-$(date +%Y%m%d-%H%M%S).tar.gz
+  $ (umask 077 && tar -czf "$backup" data config projects/my-notes $(ls -d .env .fm-secondmate-home .fm-secondmate-parent 2>/dev/null))
+  $ for d in projects/*/; do
+  $   printf '%s %s\n' "$(basename "$d")" "$(git -C "$d" remote get-url origin 2>/dev/null)"
+  $ done > data/project-remotes.txt
+  $ backup=~/firstmate-backup-design-$(date +%Y%m%d-%H%M%S).tar.gz
+  $ (umask 077 && tar -czf "$backup" data config $(ls -d .env .fm-secondmate-home .fm-secondmate-parent 2>/dev/null))
+-rw------- 1 longhm longhm  4358 Dec 28 17:18 LAB/user/firstmate-backup-design-20261228-171842.tar.gz
+-rw------- 1 longhm longhm 15212 Dec 28 17:18 LAB/user/firstmate-backup-main-20261228-171842.tar.gz
+-rw------- 1 longhm longhm  4489 Dec 28 17:18 LAB/user/firstmate-backup-main-20261228-171844.tar.gz
+data/
+data/projects.md
+data/project-remotes.txt
+data/backlog.md
+data/secondmates.md
+data/captain.md
+data/design/
+data/design/brief.md
+config/
+config/backend
+projects/my-notes/
+projects/my-notes/n
+.env
+--
+data/
+data/projects.md
+data/charter.md
+data/project-remotes.txt
+data/backlog.md
+config/
+.fm-secondmate-home
+.fm-secondmate-parent
+PASS  archives are readable only by the user
+PASS  three separate archives; the first main archive is unchanged
+PASS  archive holds data, config, .env, local-only project; not state or pushed projects
+PASS  second mate archive holds both identity files
+
+##### S3: computer lost; restore into fresh clones at the same paths, second mate included
+  $ git clone /tmp/fm-lab.QrCMny/upstream /tmp/fm-lab.QrCMny/user/firstmate
+Cloning into '/tmp/fm-lab.QrCMny/user/firstmate'...
+done.
+  $ tar -xzf /tmp/fm-lab.QrCMny/user/firstmate-backup-main-20261228-171842.tar.gz -C /tmp/fm-lab.QrCMny/user/firstmate
+app
+my-notes
+tool
+registry home: /tmp/fm-lab.QrCMny/user/mates/design
+  $ git clone /tmp/fm-lab.QrCMny/upstream /tmp/fm-lab.QrCMny/user/mates/design
+Cloning into '/tmp/fm-lab.QrCMny/user/mates/design'...
+done.
+  $ tar -xzf /tmp/fm-lab.QrCMny/user/firstmate-backup-design-20261228-171842.tar.gz -C /tmp/fm-lab.QrCMny/user/mates/design
+app
+PASS  firstmate accepts the second mate registry after restore
+count: 1
+tasks[1]{id,state,kind,repo,title}:
+  tea-kettle-a1,queued,ship,"-",Fix the kettle
+help[2]:
+  - Run `tasks-axi show <id>` for full notes on a task
+  - Run `tasks-axi ready` to see unblocked queued work
+PASS  tasks CLI lists the restored task
+PASS  second mate's own task is back
+PASS  project modes resolve from restored registry
+PASS  local-only project history is intact
+PASS  git sees a clean checkout after restore
+bearings exit 0
+{
+  "schema": "fm-bearings.v1",
+  "home": "user/firstmate",
+  "generated": "2026-12-28T10:18:44Z",
+  "prs": "not_requested (run: /bearings include PRs)",
+  "contributions": {
+    "scope": "owned contributions per home",
+    "known": 0,
+    "checked": 0,
+    "counts": {
+      "captain": 0,
+      "fleet": 0,
+      "maintainer": 0,
+      "nobody": 0
+    },
+    "complete": false,
+    "proven_clear": false,
+    "unmeasured_homes": 1,
+    "unreadable_records": 0,
+    "unmeasured": 0,
+    "stale_verdicts": 0,
+    "missing_verdicts": 0,
+    "captain_omitted": 0,
+    "captain": []
+  },
+  "in_flight": [],
+  "secondmates": [
+    {
+      "id": "design",
+      "state": "unknown",
+      "doing": "structured home ledger is missing, unreadable, or invalid",
+      "provenance": "unknown",
+      "freshness": "unknown",
+      "age_seconds": null,
+      "contradiction": false,
+      "reason": "structured home ledger is missing, unreadable, or invalid"
+    }
+  ],
+  "secondmate_reconcile": [],
+  "decisions_open": [],
+  "landed": [],
+  "gates": [
+    {
+      "id": "tea-kettle-a1",
+      "title": "Fix the kettle",
+      "blocked_by": "-",
+      "reason": "-",
+      "owner": "(main)",
+      "filed": "2026-12-28"
+    }
+  ],
+  "reports": [],
+  "recorded_prs": [],
+  "omitted": [
+    {
+      "surface": "backlog item bodies",
+      "reveal": "--fields bodies"
+    },
+    {
+      "surface": "task paths",
+      "reveal": "--fields paths"
+    },
+    {
+      "surface": "watch/steer actions",
+      "reveal": "-PASS  bearings snapshot shows restored task and second mate
+without identity files: error: firstmate home /tmp/fm-lab.QrCMny/user/mates/design is not a seeded secondmate home
+PASS  without the identity files firstmate does not recognize the mate home
+with identity files: handed off 1 item(s) to design: handoff-d4
+  into /tmp/fm-lab.QrCMny/user/mates/design/data/backlog.md
+error: handed off work to secondmate design, but no live receiver endpoint is recorded; the destination backlog is durable and the receiver was not woken
+PASS  with them restored, firstmate hands a task to the mate (no mate agent is running, so only its wake-up is undelivered)
+
+##### S4: restore over a home whose records have moved on
+  $ old=~/firstmate-before-restore-$(date +%Y%m%d-%H%M%S)
+  $ (umask 077 && mkdir "$old")
+  $ for p in data config state .env .fm-secondmate-home .fm-secondmate-parent projects/my-notes; do
+  $   if [ -e "$p" ]; then mkdir -p "$old/$(dirname "$p")" && mv "$p" "$old/$p"; fi
+  $ done
+PASS  nothing left behind for the archive to overwrite
+PASS  moved folder is private and outside the checkout; git clean
+  $ tar -xzf /tmp/fm-lab.QrCMny/user/firstmate-backup-main-20261228-171842.tar.gz -C /tmp/fm-lab.QrCMny/user/firstmate
+PASS  restored side is purely the backup (no mix)
+PASS  newer records and newer local-only commit survive whole in the old folder
+Files /tmp/fm-lab.QrCMny/user/firstmate-before-restore-20261228-171845/data/backlog.md and data/backlog.md differ
+Files /tmp/fm-lab.QrCMny/user/firstmate-before-restore-20261228-171845/data/captain.md and data/captain.md differ
+Only in /tmp/fm-lab.QrCMny/user/firstmate-before-restore-20261228-171845/data: only-new.md
+
+##### S5: undo the restore as documented
+PASS  home is byte-for-byte what it was before the restore
+PASS  tasks CLI shows the newer task again
+
+##### S6 contrast: ignoring the warning and extracting on top
+PASS  extracting on top really does mix histories, as the page warns
+
+##### RESULT: 0 failed check(s)
