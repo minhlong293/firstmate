@@ -1,0 +1,32 @@
+=== AFTER: parent report fails first ===
+# parent's channel is not writable as a file (a directory sits there)
+$ FM_HOME=<mate> fm-pr-merge.sh task-x1 https://github.com/example/repo/pull/8755
+  exit=0
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the guarded operation WILL still run.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | actionable: PR https://github.com/example/repo/pull/8755 is registered but its ready line did not reach the parent channel (rc=4)
+  | armed: state/task-x1.check.sh
+  | verified: https://github.com/example/repo/pull/8755 is open and mergeable, with every unwaived required check reported and every unwaived check green at head 6666666666666666666666666666666666666666
+  | verified: https://github.com/example/repo/pull/8755 is merged (state=MERGED, merged=true, isInMergeQueue=false)
+  | actionable: merged https://github.com/example/repo/pull/8755 but could not record the outcome for supervision
+  parent channel (parent/state/mate-x.status), merged lines:
+  mate wake queue, landing rows:
+  parent wake queue exists: no
+  notified marker: no
+# channel repaired; same command again
+  exit=0
+  | WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+  | armed: state/task-x1.check.sh
+  | verified: https://github.com/example/repo/pull/8755 is open and mergeable, with every unwaived required check reported and every unwaived check green at head 6666666666666666666666666666666666666666
+  | verified: https://github.com/example/repo/pull/8755 is merged (state=MERGED, merged=true, isInMergeQueue=false)
+  parent channel (parent/state/mate-x.status), merged lines:
+    done [key=merged-task-x1] [at=1798534782]: merged task-x1 https://github.com/example/repo/pull/8755
+  mate wake queue, landing rows:
+    1798534782	1	check	merged-task-x1-https://github.com/example/repo/pull/8755	check: merge landed: task-x1 https://github.com/example/repo/pull/8755
+  parent wake queue exists: no
+  notified marker: yes

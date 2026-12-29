@@ -1,0 +1,72 @@
+=== BEFORE (base 9fdf7b98): idle mate ===
+$ FM_HOME=<mate> fm-pr-merge.sh task-x1 https://github.com/example/repo/pull/8755   # run by the parent
+  exit=0
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the guarded operation WILL still run.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | armed: state/task-x1.check.sh
+  | verified: https://github.com/example/repo/pull/8755 is open and mergeable, with every unwaived required check reported and every unwaived check green at head 6666666666666666666666666666666666666666
+  | verified: https://github.com/example/repo/pull/8755 is merged (state=MERGED, merged=true, isInMergeQueue=false)
+  parent channel (parent/state/mate-x.status), merged lines:
+    done [key=merged-task-x1] [at=1798534780]: merged task-x1 https://github.com/example/repo/pull/8755
+  mate wake queue, landing rows:
+  parent wake queue exists: no
+  notified marker: yes
+$ mate watcher (fm-watch.sh) output:
+  | check: /tmp/fm-pr-merge-tests.Sf2fXL/live/home/state/contributions.check.sh: contributions: observation unavailable for https://github.com/example/repo/pull/8755 - core read returned an unexpected shape
+  |   watcher exit=0
+$ mate fm-wake-drain.sh:
+  | 1798534782	1	check	/tmp/fm-pr-merge-tests.Sf2fXL/live/home/state/contributions.check.sh	check: /tmp/fm-pr-merge-tests.Sf2fXL/live/home/state/contributions.check.sh: contributions: observation unavailable for https://github.com/example/repo/pull/8755 - core read returned an unexpected shape
+  | WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 2517747.1798534782.Q8XhEV
+# repeat of the same merge command
+  exit=0
+  | NOTICE: 1 presented wake row(s) await acknowledgement - finish handling them, then run the WAKE_ACK_REQUIRED command the drain printed; if this conversation did not see them, run bin/fm-wake-drain.sh to present them again.
+  | armed: state/task-x1.check.sh
+  | verified: https://github.com/example/repo/pull/8755 is open and mergeable, with every unwaived required check reported and every unwaived check green at head 6666666666666666666666666666666666666666
+  | verified: https://github.com/example/repo/pull/8755 is merged (state=MERGED, merged=true, isInMergeQueue=false)
+  parent channel (parent/state/mate-x.status), merged lines:
+    done [key=merged-task-x1] [at=1798534780]: merged task-x1 https://github.com/example/repo/pull/8755
+  mate wake queue, landing rows:
+  parent wake queue exists: no
+  notified marker: yes
+=== AFTER (515b6af0): idle mate ===
+$ FM_HOME=<mate> fm-pr-merge.sh task-x1 https://github.com/example/repo/pull/8755   # run by the parent
+  exit=0
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | ●  WATCHER DOWN - SUPERVISION IS OFF
+  | ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  | ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  | ●  This is a supervision warning only; the guarded operation WILL still run.
+  | ●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+  | ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  | armed: state/task-x1.check.sh
+  | verified: https://github.com/example/repo/pull/8755 is open and mergeable, with every unwaived required check reported and every unwaived check green at head 6666666666666666666666666666666666666666
+  | verified: https://github.com/example/repo/pull/8755 is merged (state=MERGED, merged=true, isInMergeQueue=false)
+  parent channel (parent/state/mate-x.status), merged lines:
+    done [key=merged-task-x1] [at=1798534780]: merged task-x1 https://github.com/example/repo/pull/8755
+  mate wake queue, landing rows:
+    1798534780	1	check	merged-task-x1-https://github.com/example/repo/pull/8755	check: merge landed: task-x1 https://github.com/example/repo/pull/8755
+  parent wake queue exists: no
+  notified marker: yes
+$ mate watcher (fm-watch.sh) output:
+  | check: rearm-resurface
+  |   watcher exit=0
+$ mate fm-wake-drain.sh:
+  | 1798534780	1	check	merged-task-x1-https://github.com/example/repo/pull/8755	check: merge landed: task-x1 https://github.com/example/repo/pull/8755
+  | WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 2508481.1798534780.78KlGM
+# repeat of the same merge command
+  exit=0
+  | NOTICE: 1 presented wake row(s) await acknowledgement - finish handling them, then run the WAKE_ACK_REQUIRED command the drain printed; if this conversation did not see them, run bin/fm-wake-drain.sh to present them again.
+  | armed: state/task-x1.check.sh
+  | verified: https://github.com/example/repo/pull/8755 is open and mergeable, with every unwaived required check reported and every unwaived check green at head 6666666666666666666666666666666666666666
+  | verified: https://github.com/example/repo/pull/8755 is merged (state=MERGED, merged=true, isInMergeQueue=false)
+  parent channel (parent/state/mate-x.status), merged lines:
+    done [key=merged-task-x1] [at=1798534780]: merged task-x1 https://github.com/example/repo/pull/8755
+  mate wake queue, landing rows:
+    1798534780	1	check	merged-task-x1-https://github.com/example/repo/pull/8755	check: merge landed: task-x1 https://github.com/example/repo/pull/8755
+  parent wake queue exists: no
+  notified marker: yes

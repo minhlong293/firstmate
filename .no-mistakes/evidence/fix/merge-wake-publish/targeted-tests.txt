@@ -1,0 +1,12 @@
+# fixed code
+ok - a merge a secondmate home performs itself is reported upward and wakes that home exactly once
+ok - a locally routed secondmate home reports the landed PR into its parent's own channel and wakes itself
+ok - a refused or failed merge reports no outcome
+ok - a merge a main home performs itself leaves one durable wake naming the PR
+ok - a queued GitHub merge stays silent and leaves confirmation to the armed poll
+ok - a secondmate home that cannot report upward says so instead of merging in silence
+ok - a merge detected by the poll is reported upward from a secondmate home exactly once
+ok - staged self-merge and poll interleavings are never silent
+# local-route self-merge test against base 9fdf7b98 scripts
+not ok - secondmate-merge-local: the merge did not leave this home exactly one landing wake
+base rc=1
